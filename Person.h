@@ -4,19 +4,20 @@
 using namespace std;
 class Person
 {
+protected:
 	int id;
 	string name;
 	string password;
 	static int index;
 public:
 	Person(string name, string password) {
-		if ((Validation::validName(name))) {
+		if ((Validation::ValidName(name))) {
 			this->name = name;
 		}
 		else {
 			cout << "Invalid Name " << endl;
 		}
-		if (Validation::validPassword(password)) {
+		if (Validation::ValidPassword(password)) {
 			this->password = password;
 		}
 		else {
@@ -25,11 +26,27 @@ public:
 		id = index + 1;
 		index++;
 	}
-	void setName(string name) {
-		Validation::validName(name);
+	void setName() {                          
+		string Name;
+		do {
+			cout << "Enter your name : ";
+			getline(cin, Name);
+			if (!Validation::ValidName(Name)) {
+				cout << "Invalid name! Please try again." << endl;
+			}
+		} while (!Validation::ValidName(Name));
+		this -> name = Name;
 	}
-	void setPassword(string password) {
-		Validation::validPassword(password);
+	void setPassword() {                   
+		string Password;
+		do {
+			cout << "Enter yourPassword : ";
+			getline(cin, Password);
+			if (!Validation::ValidPassword(Password)) {
+				cout << "Invalid Password! Please try again." << endl;
+			}
+		} while (!Validation::ValidPassword(Password));
+		this -> password = Password;
 	}
 	string getName() {
 		return name;
@@ -41,10 +58,9 @@ public:
 		return id;
 	}
 	virtual void display() {
-		cout << "Id : " << id << endl;
-		cout << "Name : " << name << endl;
-		cout << "Password : " << password << endl;
-
+		cout << "Your Name is : " << name << endl;
+		cout << "Your Password is : " << password << endl;
+		cout << "Your Id is : " << id << endl;
 	}
 };
 
